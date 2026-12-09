@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matthew Neal - Night City Scene with Turtle</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Night City Scene with Turtle</h1>
+        <hr>
+        <p><a href="index.html">&larr; Back to About Me</a></p>
+    </header>
+
+    <!-- Project Description -->
+    <section>
+        <h2>About the Project</h2>
+        <p>For Project 1, I used Python's Turtle graphics to draw a city at night. The scene has a row of stars, a moon, three buildings, and the ground. The goal was to practice the basics: variables, loops, and conditionals.</p>
+        <ul>
+            <li><strong>Variables</strong> store things like the number of stars, the star size, and the building width.</li>
+            <li><strong>Loops</strong> draw all 10 stars, the 3 buildings, and the rectangles for each shape.</li>
+            <li><strong>Conditionals</strong> make the first five stars white and the rest yellow, and make the middle building taller.</li>
+        </ul>
+    </section>
+
+    <!-- Picture of the result -->
+    <section>
+        <h2>The Scene</h2>
+        <img src="turtle_scene.png" alt="Night city scene with stars, a moon, three buildings, and gray ground" class="project-image">
+    </section>
+
+    <!-- Code highlights -->
+    <section>
+        <h2>Sample Code</h2>
+        <p>This part draws the stars and the buildings. Each one uses a loop, and an if/else decides the color and height.</p>
+        <pre class="code-container"><code># Stars
+for i in range(num_stars):
+    t.penup()
+    t.goto(-300 + i * 65, 250)
+    # First half of the stars are white, second half are yellow
+    if i &lt; 5:
+        t.dot(star_size, &quot;white&quot;)
+    else:
+        t.dot(star_size, &quot;yellow&quot;)
+
+# Buildings
+for i in range(3):
+    t.penup()
+    t.goto(-300 + i * 200, -200)
+    # The middle building is taller than the others
+    if i == 1:
+        building_height = 250
+        t.color(&quot;slategray&quot;)
+    else:
+        building_height = 150
+        t.color(&quot;darkslateblue&quot;)
+    t.pendown()
+    t.begin_fill()
+    for side in range(2):
+        t.forward(building_width)
+        t.left(90)
+        t.forward(building_height)
+        t.left(90)
+    t.end_fill()</code></pre>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Matthew Neal | CS 110 Project 9</p>
+    </footer>
+</body>
+</html>

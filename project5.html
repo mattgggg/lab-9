@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matthew Neal - Text Analysis of FDR's 1933 Speech</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Text Analysis of FDR's 1933 Speech</h1>
+        <hr>
+        <p><a href="index.html">&larr; Back to About Me</a></p>
+    </header>
+
+    <!-- Project Description -->
+    <section>
+        <h2>About the Project</h2>
+        <p>For Project 5, I used Python and the spaCy library to analyze Franklin D. Roosevelt's First Inaugural Address from 1933 (about 1,885 words). This is the "the only thing we have to fear is fear itself" speech, given during the Great Depression. I picked it because I took a US Politics class in high school.</p>
+        <p>The program cleans the text by removing stop words, punctuation, and numbers, and turns each word into its base form. Then it counts the top 15 words. For the extra part, I used spaCy's part-of-speech tags to find the top 10 verbs.</p>
+    </section>
+
+    <!-- Results -->
+    <section>
+        <h2>Results</h2>
+        <pre class="code-container"><code>Number of words in the text: 1885
+
+Top 15 most frequent words:
+national: 9
+people: 8
+face: 7
+leadership: 7
+help: 7
+shall: 7
+nation: 6
+need: 6
+effort: 6
+action: 6
+world: 6
+time: 5
+great: 5
+meet: 5
+value: 5
+
+Top 10 most frequent verbs:
+face: 7
+help: 7
+meet: 5
+endure: 4
+have: 4
+give: 4
+lie: 4
+ask: 4
+make: 4
+take: 4</code></pre>
+    </section>
+
+    <!-- What I found -->
+    <section>
+        <h2>What I Found</h2>
+        <p>Words like "national", "nation", and "people" show Roosevelt was talking to the whole country as one group, and "leadership", "action", and "effort" fit his message that the government needed to act fast. The biggest surprise was that "fear" only shows up twice, even though the famous line is about fear. The top verbs, like "face", "meet", and "endure", are all about dealing with a hard time.</p>
+    </section>
+
+    <!-- Code highlights -->
+    <section>
+        <h2>Sample Code</h2>
+        <p>This function finds the top 10 verbs. spaCy tags every word with its part of speech, and the function only counts the ones tagged as verbs.</p>
+        <pre class="code-container"><code>def print_top_10_verbs(text):
+    &quot;&quot;&quot;Print the 10 most frequently used verbs in a text.&quot;&quot;&quot;
+    doc = nlp(text)
+    verb_counts = {}
+    for word in doc:
+        if word.pos_ == &quot;VERB&quot;:
+            verb = word.lemma_.lower()
+            if verb in verb_counts:
+                verb_counts[verb] += 1
+            else:
+                verb_counts[verb] = 1
+
+    sorted_verbs = sorted(verb_counts.items(), key=operator.itemgetter(1), reverse=True)
+    for verb, count in sorted_verbs[:10]:
+        print(f&quot;{verb}: {count}&quot;)</code></pre>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Matthew Neal | CS 110 Project 9</p>
+    </footer>
+</body>
+</html>
